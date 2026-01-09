@@ -1,0 +1,10 @@
+Bitdefender Matter CTF
+Copyright 2025 Bitdefender
+
+This product includes software developed at Bitdefender.
+
+This software contains code derived from the Matter SDK
+(https://github.com/project-chip/connectedhomeip), CTFd
+framework (https://github.com/CTFd/CTFd) and Open Home
+Foundation Matter Server
+(https://github.com/matter-js/python-matter-server).
