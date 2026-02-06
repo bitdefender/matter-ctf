@@ -38,6 +38,14 @@ The final setup shall constitute of the following components:
 
 ![CTF configuration](overview.drawio.svg)
 
+## Target platform
+
+This CTF framework was developed and tested on Linux. The framework's architecture requires
+Docker's `host` network mode to enable proper device discovery and communication between Matter
+devices and the controller. On other operating systems (e.g., Windows and macOS), Docker's `host`
+network mode behaves differently (or is unavailable), which prevents the framework from functioning
+correctly. Therefore, this framework is only compatible with Linux environments.
+
 ## Bitdefender CTF extra files
 
 The Bitdefender CTF extra files provide a fully configured setup, including a fully configured
@@ -113,15 +121,23 @@ devices that are then integrated as Docker images into this framework.
    They will be automatically applied in the `connectedhomeip` directory before building the
    project.
 
-2. If already having KVS files from commissioned devices (e.g. from Bitdefender's extra files), copy
-   them to `devices-app/keys` directory and the release target will add them to the image.
+2. If already having KVS files from commissioned devices (e.g., from Bitdefender's extra files),
+   copy them to `devices-app/keys` directory and the release target will add them to the image.
 
 3. Build the Docker image with the virtual Matter device applications:
 
        $ cd devices-app
        $ docker build -t devices-app:ctf --target release .
 
-   This process takes about several minutes.
+   This process takes several minutes to complete.
+
+   > **Important note**: The default build process utilizes all available CPU cores, which may
+   > consume too much memory resources resulting in failure. To reduce memory consumption, pass the
+   > `JOBS` argument to `docker build`, which limits the number of concurrent build jobs to the
+   > specified value. This will ensure a successful build at the expense of a significantly
+   > increased build time.
+   >
+   >     $ docker build --build-arg JOBS=1 -t devices-app:ctf --target release .
 
 4. Run the virtual Matter devices in separate interactive shells:
 

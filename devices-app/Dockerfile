@@ -46,6 +46,9 @@ COPY patches /tmp/patches
 # non-interactive shell cannot be used and must be changed to Bash.
 SHELL ["/bin/bash", "-c"]
 
+# Number of jobs to pass to ninja
+ARG JOBS
+
 # Build the required connectedhomeip example devices with user
 # patches and strip the resulting binaries. Extract the required
 # runtime package dependency list by enumerating the linked shared
@@ -63,7 +66,7 @@ RUN set -e && \
     . scripts/activate.sh && \
     for d in $CHIP_DEVICES; do \
         gn gen --check --root=examples/$d-app/linux out/$d && \
-        ninja -C out/$d && \
+        ninja ${JOBS:+-j "$JOBS"} -C out/$d && \
         strip -o /opt/devices-app/chip-$d-app out/$d/chip-$d-app; \
     done && \
     cd /opt/devices-app && \
